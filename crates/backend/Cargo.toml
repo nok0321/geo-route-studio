@@ -1,0 +1,48 @@
+[package]
+name = "backend"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "backend"
+path = "src/lib.rs"
+
+[[bin]]
+name = "geo_route_studio"
+path = "src/main.rs"
+
+[dependencies]
+# コアライブラリ（ワークスペースメンバー）
+geo_core = { path = "../geo_core", features = ["serde"] }
+
+# Webフレームワーク
+axum       = { version = "0.8", features = ["multipart"] }
+tokio      = { version = "1",   features = ["full"] }
+tower      = "0.5"
+tower-http = { version = "0.6", features = ["cors", "fs", "trace"] }
+
+# データベース（production: rocksdb / test: mem）
+surrealdb = { version = "3", features = ["kv-surrealkv", "kv-mem"] }
+
+# シリアライズ
+serde      = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# XML パーサー（GPX / KML インポート・エクスポート）
+quick-xml = "0.37"
+
+# HTTP クライアント（外部 API プロキシ用）
+reqwest = { version = "0.12", features = ["json"] }
+
+# トークン生成
+rand = "0.8"
+
+# その他
+chrono             = { version = "0.4", features = ["serde"] }
+tracing            = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+thiserror          = "2"
+anyhow             = "1"
+
+[dev-dependencies]
+axum-test = "17"

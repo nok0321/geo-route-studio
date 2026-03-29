@@ -1,0 +1,18 @@
+[package]
+name = "geo_core"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+# デフォルト rlib のみ（cdylibはgeo_wasmクレート側で設定）
+
+[dependencies]
+# no_std 対応のため libm で数学関数を提供
+libm = "0.2"
+
+# serde は optional feature として提供
+serde = { version = "1.0", features = ["derive"], optional = true }
+
+[features]
+default = []
+serde = ["dep:serde"]

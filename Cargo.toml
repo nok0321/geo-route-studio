@@ -1,0 +1,13 @@
+[workspace]
+members = [
+    "crates/geo_core",
+    "crates/geo_wasm",
+    "crates/backend",
+    "crates/geo_terrain",
+]
+resolver = "2"
+
+[workspace.dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1", features = ["full"] }
